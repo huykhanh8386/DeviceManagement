@@ -10,8 +10,10 @@ namespace DeviceManagement
         static void Main()
         {
             Application.EnableVisualStyles();
+
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmDeviceManager());
+
+            Application.Run(new frmInventoryManager());
         }
     }
 }

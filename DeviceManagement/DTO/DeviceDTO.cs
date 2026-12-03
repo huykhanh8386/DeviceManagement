@@ -10,6 +10,7 @@ namespace DeviceManagement.DTO
         private string category;
         private decimal price;
         private int quantity;
+        private string imagePath = "";
 
         public int DeviceId
         {
@@ -41,21 +42,40 @@ namespace DeviceManagement.DTO
             set { SetField(ref quantity, value, nameof(Quantity)); }
         }
 
+        public string ImagePath
+        {
+            get { return imagePath; }
+            set
+            {
+                SetField(ref imagePath,
+                    value ?? "", nameof(ImagePath));
+            }
+        }
+
+        public decimal TotalValue
+        {
+            get { return Price * Quantity; }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void SetField<T>(
-            ref T field,
-            T value,
-            string propertyName)
+            ref T field, T value, string propertyName)
         {
             if (EqualityComparer<T>.Default.Equals(field, value))
                 return;
 
             field = value;
 
-            PropertyChanged?.Invoke(
-                this,
+            PropertyChanged?.Invoke(this,
                 new PropertyChangedEventArgs(propertyName));
+
+            if (propertyName == nameof(Price) ||
+                propertyName == nameof(Quantity))
+            {
+                PropertyChanged?.Invoke(this,
+                    new PropertyChangedEventArgs(nameof(TotalValue)));
+            }
         }
     }
 }
