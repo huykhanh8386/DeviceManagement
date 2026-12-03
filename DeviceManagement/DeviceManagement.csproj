@@ -110,10 +110,25 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="GUI\frmAsyncReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="GUI\frmDeviceManager.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="GUI\frmInventoryManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmProductCatalog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmStockMovement.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Program.cs" />

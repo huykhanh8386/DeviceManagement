@@ -13,7 +13,32 @@ namespace DeviceManagement
 
             Application.SetCompatibleTextRenderingDefault(false);
 
-            Application.Run(new frmInventoryManager());
+            while (true)
+            {
+                string username;
+
+                using (var login = new frmLogin())
+                {
+                    if (login.ShowDialog() != DialogResult.OK)
+                        return;
+
+                    username = login.CurrentUser;
+                }
+
+                bool logout;
+
+                using (var main = new frmMain(username))
+                {
+                    Application.Run(main);
+
+                    logout = main.LogoutRequested;
+                }
+
+                if (!logout)
+                    break;
+
+                // Nếu đăng xuất thì quay về Form đăng nhập.
+            }
         }
     }
 }
